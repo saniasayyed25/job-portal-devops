@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  job-portal:
+    build: .
+    container_name: job-portal-app
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=devops-job-portal-secret-2026
+    volumes:
+      - job_portal_data:/app/instance
+    restart: unless-stopped
+
+volumes:
+  job_portal_data:

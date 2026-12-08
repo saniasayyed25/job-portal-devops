@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HireFlow — End-to-End DevOps Job Portal{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <a href="{{ url_for('home') }}" class="brand">
+                <span class="brand-icon">H</span>
+                HireFlow
+            </a>
+
+            <div class="nav-links">
+                <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' else '' }}">Home</a>
+                <a href="{{ url_for('jobs_list') }}" class="{{ 'active' if request.endpoint in ['jobs_list', 'job_detail'] else '' }}">Browse Jobs</a>
+                {% if session.get('user_role') == 'recruiter' %}
+                    <a href="{{ url_for('post_job') }}" class="{{ 'active' if request.endpoint == 'post_job' else '' }}">Post a Job</a>
+                    <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">Dashboard</a>
+                {% elif session.get('user_role') == 'candidate' %}
+                    <a href="{{ url_for('my_applications') }}" class="{{ 'active' if request.endpoint == 'my_applications' else '' }}">My Applications</a>
+                {% endif %}
+                <a href="{{ url_for('about') }}" class="{{ 'active' if request.endpoint == 'about' else '' }}">DevOps Architecture</a>
+            </div>
+
+            <div class="nav-actions">
+                {% if session.get('user_id') %}
+                    <span class="user-pill">{{ session.get('user_name').split()[0] }} ({{ session.get('user_role')|capitalize }})</span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-outline btn-sm">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline btn-sm">Log In</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">Sign Up</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <div class="container flash-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash flash-{{ category }}">
+                        <span>{{ message }}</span>
+                        <button class="flash-close" onclick="this.parentElement.remove()">&times;</button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <div>
+                <strong style="color:#fff;">HireFlow Job Portal</strong> &mdash; End-to-End DevOps Project (Flask + SQLite + Docker + CI/CD)
+            </div>
+            <div>
+                <a href="{{ url_for('health') }}" style="color:#c7d2fe;">/health</a> &middot;
+                <a href="{{ url_for('api_jobs') }}" style="color:#c7d2fe;">/api/jobs</a> &middot;
+                <a href="{{ url_for('about') }}" style="color:#c7d2fe;">Architecture</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

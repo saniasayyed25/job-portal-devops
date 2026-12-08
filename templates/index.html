@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}HireFlow — Find Your Next Tech Role{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <span class="hero-badge">End-to-End DevOps Job Portal</span>
+        <h1>Find your dream tech job or hire top talent faster.</h1>
+        <p>Explore curated openings in DevOps, Cloud Engineering, Software Development, Data, and Design — powered by a containerized CI/CD web platform.</p>
+
+        <form action="{{ url_for('jobs_list') }}" method="GET" class="search-bar">
+            <input type="text" name="q" placeholder="Job title, skill, or company (e.g., Python, Docker)">
+            <input type="text" name="location" placeholder="Location (e.g., Mumbai, Remote)">
+            <button type="submit" class="btn btn-primary">Search Jobs</button>
+        </form>
+
+        <div class="hero-stats">
+            <div class="stat-item">
+                <strong>{{ stats.jobs }}+</strong>
+                <span>Active Openings</span>
+            </div>
+            <div class="stat-item">
+                <strong>{{ stats.companies }}+</strong>
+                <span>Hiring Companies</span>
+            </div>
+            <div class="stat-item">
+                <strong>{{ stats.applications }}</strong>
+                <span>Applications Submitted</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2>Featured Job Openings</h2>
+                <p>Handpicked roles across engineering, DevOps, and product teams.</p>
+            </div>
+            <a href="{{ url_for('jobs_list') }}" class="btn btn-outline">View All Jobs &rarr;</a>
+        </div>
+
+        <div class="jobs-grid">
+            {% for job in jobs %}
+            <div class="job-card">
+                <div>
+                    <div class="job-card-top">
+                        <div class="company-badge">{{ job.company[0]|upper }}</div>
+                        <span class="tag tag-primary">{{ job.job_type }}</span>
+                    </div>
+                    <h3 class="job-title">{{ job.title }}</h3>
+                    <div class="job-company">{{ job.company }}</div>
+                    <div class="job-meta">
+                        <span>&#128205; {{ job.location }}</span>
+                        <span>&#128193; {{ job.category }}</span>
+                    </div>
+                    <div class="skills-row">
+                        {% for skill in job.skills.split(',')[:3] %}
+                            <span class="tag">{{ skill.strip() }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div class="job-card-footer">
+                    <span class="salary">{{ job.salary }}</span>
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn btn-primary btn-sm">View &amp; Apply</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section" style="padding-top: 10px;">
+    <div class="container">
+        <div class="cta-banner">
+            <div>
+                <h2 style="margin-bottom:6px;">Hiring for your team?</h2>
+                <p style="opacity:0.9;">Post a job in under 60 seconds and manage applicants from your recruiter dashboard.</p>
+            </div>
+            {% if session.get('user_role') == 'recruiter' %}
+                <a href="{{ url_for('post_job') }}" class="btn">Post a New Job</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn">Recruiter Login</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

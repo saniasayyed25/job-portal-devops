@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Post a New Job — HireFlow{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width:760px;">
+        <div class="section-header">
+            <div>
+                <h2>Post a New Job Opening</h2>
+                <p>Fill in the role details below to publish it live on HireFlow.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <form method="POST" action="{{ url_for('post_job') }}">
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" name="title" placeholder="e.g., DevOps Engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" name="company" placeholder="e.g., CloudScale Technologies" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <input type="text" name="location" placeholder="e.g., Mumbai, India or Remote" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Salary / Stipend *</label>
+                        <input type="text" name="salary" placeholder="e.g., ₹8 – 12 LPA" required>
+                    </div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label>Job Type</label>
+                        <select name="job_type">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Internship">Internship</option>
+                            <option value="Contract">Contract</option>
+                            <option value="Part-Time">Part-Time</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select name="category">
+                            <option value="DevOps & Cloud">DevOps &amp; Cloud</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Data & AI">Data &amp; AI</option>
+                            <option value="Design">Design</option>
+                            <option value="Product">Product</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Key Skills (comma-separated) *</label>
+                    <input type="text" name="skills" placeholder="e.g., Docker, AWS, Python, GitHub Actions" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Job Description *</label>
+                    <textarea name="description" rows="5" placeholder="Describe responsibilities, tech stack, and qualifications..." required></textarea>
+                </div>
+
+                <div style="display:flex; gap:12px; justify-content:flex-end;">
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-outline">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Publish Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

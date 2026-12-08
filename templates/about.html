@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}DevOps Architecture — HireFlow{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container" style="max-width:880px;">
+        <div class="section-header">
+            <div>
+                <h2>End-to-End DevOps Architecture</h2>
+                <p>How HireFlow moves automatically from local code to a monitored cloud server.</p>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom:22px;">
+            <h3 style="margin-bottom:12px;">Automated CI/CD Pipeline Flow</h3>
+            <p style="color:var(--text-muted); margin-bottom:16px;">
+                Every code push to the <code>main</code> branch triggers our automated workflow:
+            </p>
+            <ol style="padding-left:20px; display:grid; gap:10px;">
+                <li><strong>Source Control (Git &amp; GitHub):</strong> Collaborative branching and Pull Requests.</li>
+                <li><strong>Continuous Integration (pytest):</strong> Automated unit and API tests verify routes and the <code>/health</code> endpoint.</li>
+                <li><strong>Containerization (Docker &amp; Gunicorn):</strong> Application is packaged into an immutable Docker image and pushed to Docker Hub.</li>
+                <li><strong>Continuous Deployment (GitHub Actions + AWS EC2):</strong> Server automatically pulls the latest image and restarts the container.</li>
+                <li><strong>Observability (Prometheus &amp; Grafana / Health Checks):</strong> Live uptime and resource tracking via <code>/health</code>.</li>
+            </ol>
+        </div>
+
+        <div class="card">
+            <h3 style="margin-bottom:12px;">Technology Stack</h3>
+            <div class="skills-row">
+                <span class="tag tag-primary">Python 3.11</span>
+                <span class="tag tag-primary">Flask + Jinja2</span>
+                <span class="tag tag-primary">SQLite Database</span>
+                <span class="tag tag-primary">Gunicorn WSGI</span>
+                <span class="tag tag-success">Pytest</span>
+                <span class="tag tag-success">Docker &amp; Docker Compose</span>
+                <span class="tag tag-warning">GitHub Actions CI/CD</span>
+                <span class="tag tag-warning">AWS EC2 + Monitoring</span>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

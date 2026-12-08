@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}My Applications — HireFlow{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2>My Applications</h2>
+                <p>Track the status of every job you have applied for.</p>
+            </div>
+            <a href="{{ url_for('jobs_list') }}" class="btn btn-primary">Browse More Jobs</a>
+        </div>
+
+        <div class="card">
+            {% if applications %}
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Company &amp; Location</th>
+                            <th>Applied On</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for app in applications %}
+                        <tr>
+                            <td><a href="{{ url_for('job_detail', job_id=app.job_id) }}" style="font-weight:600; color:var(--primary);">{{ app.job_title }}</a></td>
+                            <td>{{ app.job_company }} &middot; {{ app.job_location }}</td>
+                            <td>{{ app.applied_at }}</td>
+                            <td>
+                                {% if app.status == 'Shortlisted' %}
+                                    <span class="tag tag-success">Shortlisted</span>
+                                {% elif app.status == 'Rejected' %}
+                                    <span class="tag tag-danger">Rejected</span>
+                                {% else %}
+                                    <span class="tag tag-warning">Pending</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div style="text-align:center; padding:36px;">
+                <h3>No applications yet</h3>
+                <p style="color:var(--text-muted); margin:8px 0 18px;">Start exploring open roles and submit your first application!</p>
+                <a href="{{ url_for('jobs_list') }}" class="btn btn-primary">Explore Jobs</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

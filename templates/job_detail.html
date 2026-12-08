@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} at {{ job.company }} — HireFlow{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <a href="{{ url_for('jobs_list') }}" style="display:inline-block; margin-bottom:20px; color:var(--primary); font-weight:600;">&larr; Back to All Jobs</a>
+
+        <div class="detail-layout">
+            <div class="card">
+                <div style="display:flex; align-items:center; gap:16px; margin-bottom:18px;">
+                    <div class="company-badge" style="width:56px; height:56px; font-size:1.4rem;">{{ job.company[0]|upper }}</div>
+                    <div>
+                        <h1 style="font-size:1.75rem; color:var(--secondary);">{{ job.title }}</h1>
+                        <p style="color:var(--text-muted);">{{ job.company }} &middot; {{ job.location }}</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-wrap:wrap; gap:10px; margin-bottom:24px;">
+                    <span class="tag tag-primary">{{ job.job_type }}</span>
+                    <span class="tag">{{ job.category }}</span>
+                    <span class="tag tag-success">{{ job.salary }}</span>
+                    <span class="tag">{{ app_count }} Applicant{{ 's' if app_count != 1 else '' }}</span>
+                </div>
+
+                <h3 style="margin-bottom:10px;">Job Description</h3>
+                <p style="color:var(--text); margin-bottom:24px; white-space:pre-line;">{{ job.description }}</p>
+
+                <h3 style="margin-bottom:10px;">Required Skills</h3>
+                <div class="skills-row">
+                    {% for skill in skills %}
+                        <span class="tag tag-primary">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+
+                <p style="font-size:0.84rem; color:var(--text-muted); margin-top:20px;">Posted on {{ job.created_at }}</p>
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom:6px; font-size:1.3rem;">Apply for this Role</h2>
+                <p style="color:var(--text-muted); font-size:0.88rem; margin-bottom:20px;">Submit your details and the recruiter will review your application.</p>
+
+                <form action="{{ url_for('apply_job', job_id=job.id) }}" method="POST">
+                    <div class="form-group">
+                        <label>Full Name *</label>
+                        <input type="text" name="name" value="{{ session.get('user_name', '') }}" placeholder="e.g., Saniya Sayyed" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address *</label>
+                        <input type="email" name="email" value="{{ session.get('user_email', '') }}" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Phone Number *</label>
+                        <input type="text" name="phone" placeholder="+91 98765 43210" required>
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub / LinkedIn / Resume URL</label>
+                        <input type="url" name="portfolio_url" placeholder="https://github.com/yourusername">
+                    </div>
+                    <div class="form-group">
+                        <label>Short Cover Note *</label>
+                        <textarea name="cover_note" rows="4" placeholder="Why are you a great fit for this role?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Submit Application</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
